@@ -1,0 +1,30 @@
+# E2E: sign in with a DummyJSON demo user, open a recipe and save it.
+# Run with: maestro test .maestro/login-flow.yaml
+# Needs a development build (npx expo run:android); Expo Go uses its own app id.
+appId: com.bitebook.app
+---
+- clearState
+- launchApp
+- tapOn: "Sign in"
+- tapOn:
+    id: "login-username"
+- inputText: "emilys"
+- tapOn:
+    id: "login-password"
+- inputText: "emilyspass"
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- extendedWaitUntil:
+    visible: "What are we making today?"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "recipe-card-.*"
+    timeout: 15000
+- tapOn:
+    id: "recipe-card-.*"
+    index: 0
+- assertVisible: "Ingredients"
+- tapOn: "Save .* to favourites"
+- assertVisible: "Remove .* from favourites"
